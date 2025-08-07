@@ -1,90 +1,88 @@
-
-
 import React, { useState, useEffect } from "react";
-import {
-  FaUsers,
-  FaDollarSign,
-  FaChartLine,
-  FaTimesCircle,
-} from "react-icons/fa";
+
 import { Doughnut, Line, Bar } from "react-chartjs-2";
 import "chart.js/auto";
 
-import { MdLocalShipping, MdOutlineCancel, MdCheckCircle } from "react-icons/md";
-import { FaChartBar, FaClipboardList } from "react-icons/fa";
 
-import { BsGlobe } from "react-icons/bs";
-import { PiCoffeeFill } from "react-icons/pi";
-import { MdFastfood } from "react-icons/md";
-
-
+import { BsBagCheckFill, BsGlobe } from "react-icons/bs";
+import { MdOutlineAssignmentReturn } from "react-icons/md";
+import { AiOutlineShoppingCart } from "react-icons/ai";
+import {
+  FaShoppingCart,
+  FaBoxOpen,
+  FaUsers,
+  FaUserTie,
+  FaTruck,
+  FaUndo,
+  FaTimesCircle,
+  FaCheckCircle,
+} from "react-icons/fa";
+import CustomerReviews from "./Reviews/Customer";
 
 const recentOrders = [
   {
-    id: "ORD1025",
-    image: "/1.avif",
-    menu: "Salmon Sushi Roll",
-    category: "Seafood",
-    qty: 3,
-    amount: "$30.00",
-    customer: "Dana White",
+    id: "ORD2025",
+    image: "/Images/1.jpg",
+    menu: "Floral Summer Dress",
+    category: "Dresses",
+    qty: 2,
+    amount: "$80.00",
+    customer: "Sophia Lee",
     status: "On Process",
   },
   {
-    id: "ORD1026",
-    image: "/2.avif",
-    menu: "Spaghetti Carbonara",
-    category: "Pasta",
+    id: "ORD2026",
+    image: "/Images/2.jpg",
+    menu: "Cotton Graphic T-Shirt",
+    category: "T-Shirts",
     qty: 1,
-    amount: "$15.00",
-    customer: "Eve Carter",
+    amount: "$25.00",
+    customer: "Liam Johnson",
     status: "Cancelled",
   },
   {
-    id: "ORD1027",
-    image: "/3.avif",
-    menu: "Classic Cheeseburger",
-    category: "Burger",
+    id: "ORD2027",
+    image: "/Images/3.jpg",
+    menu: "Denim Jacket",
+    category: "Jackets",
     qty: 1,
-    amount: "$10.00",
-    customer: "Charlie Brown",
+    amount: "$60.00",
+    customer: "Olivia Martin",
     status: "Completed",
   },
 ];
 
+
 const reviews = [
   {
     id: "rev001",
-    title: "Classic Italian Penne",
-    desc:
-      "This pasta is absolutely delicious!.",
-    name: "Sarah M.",
-    date: "Oct 12, 2035",
+    title: "Elegant Evening Gown",
+    desc: "Absolutely stunning! The fabric is high quality and fits like a dream.",
+    name: "Sophia L.",
+    date: "July 28, 2025",
     stars: 5,
-    image: "/2.avif",
+    image: "/Images/1.jpg",
   },
   {
     id: "rev002",
-    title: "Smokey Supreme Pizza",
-    desc:
-      "Crispy crust with a smoky flavor that hits just right. ",
-    name: "Michael R.",
-    date: "Oct 15, 2035",
+    title: "Casual Summer Dress",
+    desc: "Light, breathable, and perfect for the heat. Got many compliments!",
+    name: "Ava W.",
+    date: "July 27, 2025",
     stars: 4.5,
-    image: "/4.avif",
+    image: "/Images/2.jpg",
   },
   {
     id: "rev003",
-    title: "Herb Garlic Breadsticks",
-    desc:
-      "Warm, buttery, and loaded with garlic and herbs. They were soft. ",
-    name: "Linda T.",
-    date: "Oct 17, 2035",
+    title: "Denim Jacket",
+    desc: "Stylish and durable. A must-have in any wardrobe. True to size!",
+    name: "Emily R.",
+    date: "July 26, 2025",
     stars: 4,
-    image: "/3.avif",
+    image: "/Images/3.jpg",
   },
- 
 ];
+
 
 
 const Dashboard = () => {
@@ -113,23 +111,19 @@ const Dashboard = () => {
     setFilteredOrders(filtered);
   }, [searchTerm, filter]);
 
-  const summaryData = [
-    { title: "Total Orders", value: "48,652", icon: <FaChartLine />, change: "1.58%" },
-    { title: "Total Customer", value: "1248", icon: <FaUsers />, change: "0.42%" },
-    { title: "Total Revenue", value: "$215,860", icon: <FaDollarSign />, change: "2.36%" },
-    { title: "Cancelled Orders", value: "37", icon: <FaTimesCircle />, change: "-0.8%" },
-  ];
 
-const doughnutData = {
-  labels: ["Seafood", "Beverages", "Dessert", "Pasta"],
-  datasets: [
-    {
-      data: [30, 25, 25, 20],
-      backgroundColor: ["#FF7F50", "#FDB45C", "#46BFBD", "#F7464A"],
-      borderWidth: 0,
-    },
-  ],
-};
+
+  const doughnutData = {
+    labels: ["Casual Wear", "Formal Wear", "Ethnic Wear", "Party Wear"],
+    datasets: [
+      {
+        data: [35, 25, 20, 20], // % distribution of orders by category
+        backgroundColor: ["#FF7F50", "#FDB45C", "#46BFBD", "#F7464A"],
+        borderWidth: 0,
+      },
+    ],
+  };
+
 
   const lineData = {
     labels: ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"],
@@ -164,65 +158,164 @@ const doughnutData = {
     ],
   };
 
-const orderTypes = [
-  { type: "Delivered", count: 120, percent: 75 },
-  { type: "Cancelled", count: 15, percent: 10 },
-  { type: "Shipping", count: 20, percent: 12 },
-  { type: "Online", count: 5, percent: 3 },
-];
+  const orderTypes = [
+    { type: "Delivered", count: 320, percent: 72 },
+    { type: "Returned", count: 18, percent: 4 },
+    { type: "Processing", count: 90, percent: 20 },
+    { type: "Cancelled", count: 15, percent: 4 },
+  ];
+
+  const summaryData = [
+    {
+      title: "Total Orders",
+      value: "12,400",
+      icon: <FaShoppingCart size={24} />,
+      bgColor: "bg-blue-100",
+      iconBg: "bg-blue-200 text-blue-600",
+      round1: "bg-blue-500",
+      round2: "bg-blue-500",
+    },
+    {
+      title: "Total Products",
+      value: "4,680",
+      icon: <FaBoxOpen size={24} />,
+      bgColor: "bg-purple-100",
+      iconBg: "bg-purple-200 text-purple-600",
+      round1: "bg-purple-500",
+      round2: "bg-purple-500",
+    },
+    {
+      title: "Total Customers",
+      value: "3,980",
+      icon: <FaUsers size={24} />,
+      bgColor: "bg-green-100",
+      iconBg: "bg-green-200 text-green-600",
+      round1: "bg-green-500",
+      round2: "bg-green-500",
+    },
+    {
+      title: "Total Dealers",
+      value: "120",
+      icon: <FaUserTie size={24} />,
+      bgColor: "bg-yellow-100",
+      iconBg: "bg-yellow-200 text-yellow-600",
+      round1: "bg-yellow-500",
+      round2: "bg-yellow-500",
+    },
+    {
+      title: "Delivery Orders",
+      value: "10,100",
+      icon: <FaTruck size={24} />,
+      bgColor: "bg-teal-100",
+      iconBg: "bg-teal-200 text-teal-600",
+      round1: "bg-teal-500",
+      round2: "bg-teal-500",
+    },
+    {
+      title: "Return Orders",
+      value: "320",
+      icon: <FaUndo size={24} />,
+      bgColor: "bg-pink-100",
+      iconBg: "bg-pink-200 text-pink-600",
+      round1: "bg-pink-500",
+      round2: "bg-pink-500",
+    },
+    {
+      title: "Cancelled Orders",
+      value: "270",
+      icon: <FaTimesCircle size={24} />,
+      bgColor: "bg-rose-100",
+      iconBg: "bg-rose-200 text-rose-600",
+      round1: "bg-rose-500",
+      round2: "bg-rose-500",
+    },
+    {
+      title: "Completed Orders",
+      value: "10,500",
+      icon: <FaCheckCircle size={24} />,
+      bgColor: "bg-orange-100",
+      iconBg: "bg-orange-200 text-orange-600",
+      round1: "bg-orange-500",
+      round2: "bg-orange-500",
+    },
+  ];
 
   return (
-    <div className="px-0 py-7 space-y-3 min-h-screen">
-      
+    <div className="px-0 py-7 space-y-3 min-h-screen ">
+
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         {summaryData.map((card, i) => (
-          <div key={i} className="bg-white rounded-2xl shadow p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="bg-orange-500 text-white w-12 h-12 rounded-md flex items-center justify-center text-xl">
+          <div
+            key={i}
+            className={`group relative overflow-hidden rounded-xl p-4 transform transition duration-300 ease-in-out hover:scale-105 hover:shadow-xl ${card.bgColor}`}
+          >
+            {/* Decorative circles with hover effect */}
+            <div
+              className={`absolute bottom-0 right-0 w-32 h-32 ${card.round1} opacity-30 rounded-full translate-x-1/3 translate-y-1/3 transition-all duration-300 group-hover:opacity-50 group-hover:scale-110`}
+            ></div>
+
+            <div
+              className={`absolute bottom-0 right-0 w-24 h-24 ${card.round2} opacity-40 rounded-full translate-x-1/3 translate-y-1/3 transition-all duration-300 group-hover:opacity-60 group-hover:scale-105`}
+            ></div>
+
+            <div className="flex items-start justify-between">
+              {/* Icon circle */}
+              <div
+                className={`w-10 h-10 rounded-full flex items-center justify-center text-xl ${card.iconBg}`}
+              >
                 {card.icon}
               </div>
-              <div>
-                <p className="text-gray-500 text-sm">{card.title}</p>
-                <h2 className="text-2xl font-bold">{card.value}</h2>
-              </div>
             </div>
-            <p className="text-green-500 text-xs sm:text-sm">↑ {card.change}</p>
+
+            {/* Text Content */}
+            <div className="mt-6">
+              <p className="text-sm text-gray-600 font-medium">{card.title}</p>
+              <h3 className="text-2xl font-bold text-gray-900 mt-1">{card.value}</h3>
+            </div>
           </div>
         ))}
       </div>
 
-      {/* Charts */}
-      <div className="grid grid-cols-1 py-8 lg:grid-cols-3 gap-4">
+
+
+      {/* Charts Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 py-8">
+        {/* Line Chart: Total Revenue */}
         <div className="lg:col-span-2 bg-white rounded-2xl shadow p-5">
           <h2 className="text-lg font-semibold mb-4">Total Revenue</h2>
-          <Line data={lineData} />
-        </div>
-    <div className="bg-white rounded-2xl shadow p-5">
-      <h2 className="text-lg font-semibold mb-4">Top Categories</h2>
-
-      {/* Doughnut Chart */}
-      <Doughnut data={doughnutData} />
-
-      {/* Category Details */}
-      <div className="mt-6 space-y-3">
-        {doughnutData.labels.map((label, idx) => (
-          <div key={idx} className="flex items-center justify-between text-sm">
-            <div className="flex items-center gap-2">
-              <span
-                className="inline-block w-3 h-3 rounded-full"
-                style={{ backgroundColor: doughnutData.datasets[0].backgroundColor[idx] }}
-              ></span>
-              <span className="font-medium">{label}</span>
-            </div>
-            <span className="text-gray-500">
-              {doughnutData.datasets[0].data[idx]} %
-            </span>
+          <div className="w-full h-[300px]">
+            <Line data={lineData} options={{ responsive: true, maintainAspectRatio: false }} />
           </div>
-        ))}
+        </div>
+
+        {/* Doughnut Chart: Top Categories */}
+        <div className="bg-white rounded-2xl shadow p-5">
+          <h2 className="text-lg font-semibold mb-4">Top Categories</h2>
+          <div className="w-full max-w-[250px] mx-auto">
+            <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: true }} />
+          </div>
+
+          {/* Category Details */}
+          <div className="mt-6 space-y-3">
+            {doughnutData.labels.map((label, idx) => (
+              <div key={idx} className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="inline-block w-3 h-3 rounded-full"
+                    style={{ backgroundColor: doughnutData.datasets[0].backgroundColor[idx] }}
+                  ></span>
+                  <span className="font-medium">{label}</span>
+                </div>
+                <span className="text-gray-500">
+                  {doughnutData.datasets[0].data[idx]}%
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
-      </div>
+
 
       {/* Orders & Order Types */}
       <div className="grid grid-cols-1 py-5 md:grid-cols-2 gap-4">
@@ -236,54 +329,57 @@ const orderTypes = [
         </div>
 
         <div className="bg-white rounded-2xl shadow p-5">
-      <div className="flex items-center gap-2 mb-10">
-        <h2 className="text-lg font-semibold">Order Types</h2>
-      </div>
-
-      {orderTypes.map((type, idx) => {
-        let Icon;
-
-        const lowerType = type.type.toLowerCase();
-
-        if (lowerType.includes("delivered")) {
-          Icon = PiCoffeeFill;
-        } else if (lowerType.includes("cancelled")) {
-          Icon = MdFastfood;
-        } else if (lowerType.includes("shipping")) {
-          Icon = MdLocalShipping;
-        } else if (lowerType.includes("online")) {
-          Icon = BsGlobe;
-        } else {
-          Icon = FaClipboardList;
-        }
-
-        return (
-          <div key={idx} className="mb-10">
-            <div className="flex items-center gap-3">
-              {/* Icon */}
-              <div className="flex-shrink-0 bg-LightOrange p-3 rounded-full text-white">
-                <Icon className="text-lg" />
-              </div>
-
-              {/* Type and progress bar */}
-              <div className="flex-1">
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-medium">{type.type}  { type.percent }%</p>
-                  <p className="text-xs text-gray-500">{type.count} orders</p>
-                </div>
-                <div className="w-full bg-gray-200 h-4 rounded-full">
-                  <div
-                    className="h-4 rounded-full bg-black"
-                    style={{ width: `${type.percent}%` }}
-                  ></div>
-                  
-                </div>
-              </div>
-            </div>
+          <div className="flex items-center gap-2 mb-10">
+            <h2 className="text-lg font-semibold">Order Types</h2>
           </div>
-        );
-      })}
-    </div>
+
+          {orderTypes.map((type, idx) => {
+
+
+            let Icon;
+            const lowerType = type.type.toLowerCase();
+
+            if (lowerType.includes("delivered")) {
+              Icon = BsBagCheckFill; // Shopping bag with check mark
+            } else if (lowerType.includes("cancelled")) {
+              Icon = FaTimesCircle; // Red cancel icon
+            } else if (lowerType.includes("processing") || lowerType.includes("shipping")) {
+              Icon = FaTruck; // Truck icon
+            } else if (lowerType.includes("returned")) {
+              Icon = MdOutlineAssignmentReturn; // Return arrow
+            } else if (lowerType.includes("online")) {
+              Icon = BsGlobe; // Globe icon for online orders
+            } else {
+              Icon = AiOutlineShoppingCart; // Default: shopping cart
+            }
+
+            return (
+              <div key={idx} className="mb-10">
+                <div className="flex items-center gap-3">
+                  {/* Icon */}
+                  <div className="flex-shrink-0 bg-LightOrange p-3 rounded-full text-white">
+                    <Icon className="text-lg" />
+                  </div>
+
+                  {/* Type and progress bar */}
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between mb-2">
+                      <p className="text-sm font-medium">{type.type}  {type.percent}%</p>
+                      <p className="text-xs text-gray-500">{type.count} orders</p>
+                    </div>
+                    <div className="w-full bg-gray-200 h-4 rounded-full">
+                      <div
+                        className="h-4 rounded-full bg-black"
+                        style={{ width: `${type.percent}%` }}
+                      ></div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
 
@@ -364,40 +460,17 @@ const orderTypes = [
         </div>
       </div>
 
-      {/* Customer Reviews */}
-      <div className="py-8">
+
+      <div className="py-8 ">
         <h2 className="text-lg font-semibold mb-4">Customer Reviews</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {reviews.map((review, idx) => (
-            <div key={idx} className="bg-white p-4 rounded-2xl shadow">
-              <div className="grid grid-cols-2 gap-2">
-                {/* Left Column */}
-                <div>
-                  <p className="font-semibold text-orange-500 mb-1">{review.title}</p>
-                  <p className="text-sm text-gray-700">{review.desc}</p>
-                  <p className="text-xs text-gray-500 mt-2">
-                    {review.name} - {review.date}
-                  </p>
-
-                  <p className="text-yellow-500 text-lg">⭐ {review.stars}</p>
-                </div>
-
-                {/* Right Column */}
-                <div className="flex items-center justify-center">
-                  <div className=" mb-2"><img className="bg-textcolor w-40 h-40 p-2 rounded-xl" src={review.image} alt="" /></div>
-
-                </div>
-              </div>
-            </div>
-
-          ))}
-        </div>
+        <CustomerReviews />
       </div>
+
+
+
     </div>
   );
 };
 
 export default Dashboard;
-
-
 
